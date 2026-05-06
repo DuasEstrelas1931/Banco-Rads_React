@@ -1,0 +1,252 @@
+/* src/components/dashboard/Dashboard/Dashboard.css (completo) */
+.dashboard-container {
+    min-height: 100vh;
+    background: #f5f5f5;
+}
+
+.dashboard-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px 0;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-content h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.header-content p {
+    margin: 5px 0 0;
+    opacity: 0.9;
+}
+
+.btn-logout {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.btn-logout:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateY(-2px);
+}
+
+/* Saldo Card */
+.saldo-card {
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.saldo-content h5 {
+    color: #666;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.saldo-valor {
+    font-size: 48px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.saldo-valor.positive {
+    color: #28a745;
+}
+
+.saldo-valor.negative {
+    color: #dc3545;
+}
+
+.btn-refresh {
+    background: none;
+    border: none;
+    color: #667eea;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 5px 10px;
+    transition: all 0.3s;
+}
+
+.btn-refresh:hover {
+    color: #764ba2;
+}
+
+/* Operações Cards */
+.operacao-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.operacao-card:hover {
+    transform: translateY(-5px);
+}
+
+.operacao-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.operacao-card h5 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.operacao-card .form-control {
+    margin-bottom: 10px;
+}
+
+.btn-depositar,
+.btn-sacar,
+.btn-transferir {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-depositar {
+    background: #28a745;
+    color: white;
+}
+
+.btn-depositar:hover:not(:disabled) {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+.btn-sacar {
+    background: #ffc107;
+    color: #333;
+}
+
+.btn-sacar:hover:not(:disabled) {
+    background: #e0a800;
+    transform: translateY(-2px);
+}
+
+.btn-transferir {
+    background: #17a2b8;
+    color: white;
+}
+
+.btn-transferir:hover:not(:disabled) {
+    background: #138496;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Extrato Card */
+.extrato-card {
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.extrato-header {
+    background: #f8f9fa;
+    padding: 15px 20px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.extrato-header h5 {
+    margin: 0;
+    color: #333;
+}
+
+.extrato-body {
+    padding: 20px;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table th {
+    border-top: none;
+    color: #666;
+    font-weight: 600;
+}
+
+.badge {
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.badge-deposito {
+    background: #d4edda;
+    color: #155724;
+}
+
+.badge-saque {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.badge-transferencia {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+.text-success {
+    color: #28a745 !important;
+    font-weight: 500;
+}
+
+.text-danger {
+    color: #dc3545 !important;
+    font-weight: 500;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .btn-logout {
+        margin-top: 10px;
+    }
+    
+    .saldo-valor {
+        font-size: 32px;
+    }
+    
+    .operacao-card {
+        margin-bottom: 20px;
+    }
+}
