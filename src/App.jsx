@@ -15,7 +15,7 @@ import Transferencia from './components/dashboard/Transferencia/Transferencia';
 // Context
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 
-// Protected Route Component
+
 const ProtectedRoute = ({ children }) => {
     const { isAuthenticated, loading } = useAuth();
     
@@ -35,7 +35,7 @@ const ProtectedRoute = ({ children }) => {
     return children;
 };
 
-// Public Route Component
+
 const PublicRoute = ({ children }) => {
     const { isAuthenticated, loading } = useAuth();
     
@@ -55,37 +55,60 @@ const PublicRoute = ({ children }) => {
     return children;
 };
 
-// Main App Component
+
 function AppRoutes() {
     return (
         <Routes>
-            <Route path="/login" element={
-                <PublicRoute>
-                    <Login />
-                </PublicRoute>
-            } />
-            <Route path="/register" element={
-                <PublicRoute>
-                    <Register />
-                </PublicRoute>
-            } />
-            <Route path="//" element={
-                <ProtectedRoute>
-                    <Dashboard />
-                </ProtectedRoute>
-            } />
-            <Route path="/extrato" element={
-                <ProtectedRoute>
-                    <Extrato />
-                </ProtectedRoute>
-            } />
-            <Route path="/transferencia" element={
-                <ProtectedRoute>
-                    <Transferencia />
-                </ProtectedRoute>
-            } />
-            <Route path="/" element={<Navigate to="/login" replace />} />
+
+            <Route
+                path="/login"
+                element={
+                    <PublicRoute>
+                        <Login />
+                    </PublicRoute>
+                }
+            />
+
+            <Route
+                path="/register"
+                element={
+                    <PublicRoute>
+                        <Register />
+                    </PublicRoute>
+                }
+            />
+
+            <Route
+                path="/dashboard"
+                element={
+                    <ProtectedRoute>
+                        <Dashboard />
+                    </ProtectedRoute>
+                }
+            />
+
+            <Route
+                path="/extrato"
+                element={
+                    <ProtectedRoute>
+                        <Extrato />
+                    </ProtectedRoute>
+                }
+            />
+
+            <Route
+                path="/transferencia"
+                element={
+                    <ProtectedRoute>
+                        <Transferencia />
+                    </ProtectedRoute>
+                }
+            />
+
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+
             <Route path="*" element={<Navigate to="/login" replace />} />
+
         </Routes>
     );
 }

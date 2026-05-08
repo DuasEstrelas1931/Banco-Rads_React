@@ -5,7 +5,7 @@ import tokenService from "./token.service";
 class AuthService {
     constructor() {
         this.api = axios.create({
-            basaURL: API_CONFIG.BASE_URL,
+            baseURL: API_CONFIG.BASE_URL,
             headers: {
                 'Content-Type': 'application/json'
             }
@@ -30,10 +30,12 @@ class AuthService {
     }
 
     async register(userData) {
-        try {
+        try {            
+            console.log(userData);
             const response = await this.api.post(API_CONFIG.ENDPOINTS.AUTH.REGISTER, userData);
             return response.data;
         } catch (error) {
+              console.log(error.response.data);
             if (error.response) {
                 return error.response.data;
             }
